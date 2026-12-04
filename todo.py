@@ -2,6 +2,8 @@
 
 tasks = []
 
+CATEGORIES = ["Household", "Work", "Kids", "Personal"]
+
 
 # Convert priority to emoji
 def priority_symbol(priority):
@@ -35,6 +37,7 @@ def view_tasks():
         print("\nTask", i + 1)
         print("Title:", task["title"])
         print("Priority:", priority_symbol(task["priority"]))
+        print("Category:", task["category"])
         print("Due Date:", task["due_date"])
         print("Status:", status)
 
@@ -58,11 +61,28 @@ def add_task():
     else:
         priority = "Low"
 
+    print("\nSelect Category")
+
+    for i, category in enumerate(CATEGORIES):
+        print(str(i + 1) + ".", category)
+
+    c = input("Choose category: ")
+
+    if c == "1":
+        category = "Household"
+    elif c == "2":
+        category = "Work"
+    elif c == "3":
+        category = "Kids"
+    else:
+        category = "Personal"
+
     due_date = input("Enter due date (DD/MM/YYYY): ")
 
     task = {
         "title": title,
         "priority": priority,
+        "category": category,
         "due_date": due_date,
         "completed": False
     }
