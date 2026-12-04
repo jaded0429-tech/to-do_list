@@ -170,3 +170,45 @@ The improvements demonstrate how a basic beginner application can be expanded in
 👩🏻‍💻 Author
 
 Created as an individual programming improvement project to practice Python development, problem-solving, and software enhancement.
+
+---
+
+## Original Repository
+
+This project was originally based on the public repository:
+
+- **Original Repository:** https://github.com/shravanithouta108/to-do_list
+- **Forked Repository:** https://github.com/jaded0429-tech/to-do_list
+
+### Original Functionality
+
+The original application was a beginner-friendly Python command-line To-Do List. Users could add tasks, assign priorities, set due dates, view tasks, mark tasks as completed, delete tasks, search tasks, and view a task count.
+
+The original version stored tasks temporarily in memory, meaning tasks were lost when the application closed.
+
+## Testing Performed
+
+The following tests were performed during development:
+
+- Added tasks with valid titles and information.
+- Attempted to add a task with a blank title and verified that validation prevented it.
+- Entered nonnumeric and out-of-range priority selections and verified that invalid entries were rejected.
+- Tested task categories and confirmed that categories appeared when viewing tasks.
+- Tested completing and deleting tasks.
+- Added tasks and restarted the application to verify that JSON storage preserved saved tasks.
+- Verified that older saved tasks without a category were assigned the default Personal category.
+
+## Known Limitations
+
+- The application runs in a command-line interface and does not have a graphical user interface.
+- Tasks are stored in a local JSON file and are not synchronized across devices.
+- The application does not currently support recurring tasks, notifications, or multiple users.
+- Users should keep a backup of their `tasks.json` file if they want to preserve their task data.
+
+## Generative AI Use and Reflection
+
+ChatGPT was used as a development support tool throughout this project. It helped explain Python concepts, troubleshoot errors, review code structure, and provide guidance on Git commands and branching workflows.
+
+AI assistance was also used to help plan and document the improvements. The code was reviewed, implemented, and tested during development. GitHub was used to manage feature branches, commits, merges, and the final repository.
+
+This project provided hands-on experience with Python programming, input validation, JSON file handling, debugging, and collaborative development practices using Git and GitHub.
