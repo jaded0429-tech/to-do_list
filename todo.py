@@ -15,6 +15,20 @@ def priority_symbol(priority):
     else:
         return "🟢 Low"
 
+# Get a valid number from the user
+def get_valid_number(prompt, minimum, maximum):
+    while True:
+        try:
+            number = int(input(prompt))
+
+            if minimum <= number <= maximum:
+                return number
+
+            print("Please enter a number between", minimum, "and", maximum)
+
+        except ValueError:
+            print("Invalid input. Please enter a number.")    
+
 
 # View all tasks
 def view_tasks():
@@ -45,21 +59,23 @@ def view_tasks():
 # Add new task
 def add_task():
 
-    title = input("Enter task title: ")
+    while True:
+        title = input("Enter task title: ").strip()
+
+        if title:
+            break
+
+        print("Task title cannot be blank.")
 
     print("\nSelect Priority")
     print("1. High")
     print("2. Medium")
     print("3. Low")
 
-    p = input("Choose priority: ")
+    p = get_valid_number("Choose priority: ", 1, 3)
 
-    if p == "1":
-        priority = "High"
-    elif p == "2":
-        priority = "Medium"
-    else:
-        priority = "Low"
+    priorities = ["High", "Medium", "Low"]
+    priority = priorities[p - 1]
 
     print("\nSelect Category")
 
@@ -100,13 +116,12 @@ def complete_task():
     if len(tasks) == 0:
         return
 
-    num = int(input("Enter task number to mark complete: "))
+    num = get_valid_number(
+        "Enter task number to mark complete: ", 1, len(tasks)
+    )
 
-    if num > 0 and num <= len(tasks):
-        tasks[num - 1]["completed"] = True
-        print("Task marked as completed.")
-    else:
-        print("Invalid task number.")
+    tasks[num - 1]["completed"] = True
+    print("Task marked as completed.")
 
 
 # Delete task
@@ -117,19 +132,22 @@ def delete_task():
     if len(tasks) == 0:
         return
 
-    num = int(input("Enter task number to delete: "))
+    num = get_valid_number(
+        "Enter task number to delete: ", 1, len(tasks)
+    )
 
-    if num > 0 and num <= len(tasks):
-        removed = tasks.pop(num - 1)
-        print("Deleted:", removed["title"])
-    else:
-        print("Invalid task number.")
+    removed = tasks.pop(num - 1)
+    print("Deleted:", removed["title"])
 
 
 # Search task
 def search_task():
 
-    keyword = input("Enter keyword to search: ").lower()
+    keyword = input("Enter keyword to search: ").strip().lower()
+
+    if not keyword:
+        print("Please enter a search keyword.")
+        return
 
     found = False
 
@@ -190,7 +208,7 @@ def menu():
         print("6. Task Counter")
         print("7. Exit")
 
-        choice = input("Enter your choice: ")
+        choice = input("Enter your choice: ").strip()
 
         if choice == "1":
             view_tasks()
