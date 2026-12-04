@@ -1,19 +1,52 @@
-# Simple To-Do List App (Beginner Version)
+# Simple To-Do List App (Improved Version)
 
-tasks = []
+import json
+import os
 
+# File used to save tasks permanently
+FILE_NAME = "tasks.json"
+
+# Available task categories
 CATEGORIES = ["Household", "Work", "Kids", "Personal"]
+
+# Load saved tasks when the program starts
+def load_tasks():
+    if os.path.exists(FILE_NAME):
+        try:
+            with open(FILE_NAME, "r") as file:
+                saved_tasks = json.load(file)
+
+                for task in saved_tasks:
+                    if "category" not in task:
+                        task["category"] = "Personal"
+
+                return saved_tasks
+
+        except (json.JSONDecodeError, OSError):
+            print("Could not load saved tasks. Starting with an empty list.")
+            return []
+
+    return []
+
+
+tasks = load_tasks()
+
+
+# Save tasks to the JSON file
+def save_tasks():
+    with open(FILE_NAME, "w") as file:
+        json.dump(tasks, file, indent=4)
 
 
 # Convert priority to emoji
 def priority_symbol(priority):
-
     if priority == "High":
         return "🔴 High"
     elif priority == "Medium":
         return "🟡 Medium"
     else:
         return "🟢 Low"
+
 
 # Get a valid number from the user
 def get_valid_number(prompt, minimum, maximum):
@@ -27,7 +60,7 @@ def get_valid_number(prompt, minimum, maximum):
             print("Please enter a number between", minimum, "and", maximum)
 
         except ValueError:
-            print("Invalid input. Please enter a number.")    
+            print("Invalid input. Please enter a number.")
 
 
 # View all tasks
@@ -39,9 +72,7 @@ def view_tasks():
 
     print("\n========== YOUR TASKS ==========")
 
-    for i in range(len(tasks)):
-
-        task = tasks[i]
+    for i, task in enumerate(tasks):
 
         if task["completed"]:
             status = "✅ Completed"
@@ -82,18 +113,10 @@ def add_task():
     for i, category in enumerate(CATEGORIES):
         print(str(i + 1) + ".", category)
 
-    c = input("Choose category: ")
+    c = get_valid_number("Choose category: ", 1, len(CATEGORIES))
+    category = CATEGORIES[c - 1]
 
-    if c == "1":
-        category = "Household"
-    elif c == "2":
-        category = "Work"
-    elif c == "3":
-        category = "Kids"
-    else:
-        category = "Personal"
-
-    due_date = input("Enter due date (DD/MM/YYYY): ")
+    due_date = input("Enter due date (DD/MM/YYYY): ").strip()
 
     task = {
         "title": title,
@@ -104,6 +127,7 @@ def add_task():
     }
 
     tasks.append(task)
+    save_tasks()
 
     print("Task added successfully!")
 
@@ -121,6 +145,8 @@ def complete_task():
     )
 
     tasks[num - 1]["completed"] = True
+    save_tasks()
+
     print("Task marked as completed.")
 
 
@@ -137,6 +163,8 @@ def delete_task():
     )
 
     removed = tasks.pop(num - 1)
+    save_tasks()
+
     print("Deleted:", removed["title"])
 
 
@@ -151,20 +179,16 @@ def search_task():
 
     found = False
 
-    for i in range(len(tasks)):
-
-        task = tasks[i]
+    for i, task in enumerate(tasks):
 
         if keyword in task["title"].lower():
 
-            if task["completed"]:
-                status = "✅ Completed"
-            else:
-                status = "❌ Pending"
+            status = "Completed" if task["completed"] else "Pending"
 
             print("\nTask", i + 1)
             print("Title:", task["title"])
             print("Priority:", priority_symbol(task["priority"]))
+            print("Category:", task["category"])
             print("Due Date:", task["due_date"])
             print("Status:", status)
 
@@ -178,12 +202,7 @@ def search_task():
 def task_counter():
 
     total = len(tasks)
-    completed = 0
-
-    for t in tasks:
-        if t["completed"]:
-            completed += 1
-
+    completed = sum(1 for task in tasks if task["completed"])
     pending = total - completed
 
     print("\n===== TASK SUMMARY =====")
@@ -233,7 +252,7 @@ def menu():
             break
 
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please select 1-7.")
 
 
 menu()
